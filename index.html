@@ -1,0 +1,351 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Lion Furniture</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div id="app">
+    <nav class="app-nav" aria-label="Main navigation">
+      <button type="button" id="posNavBtn" class="nav-button active">POS</button>
+      <button type="button" id="salesNavBtn" class="nav-button">Sales Invoice</button>
+    </nav>
+
+    <main class="workspace">
+      <div id="posView">
+    <header>
+      <footer>WelCome to Lion Furniture</footer>
+
+      <img src="assets/Lion.png" alt="Logo" id="logo">
+      <h2>Lion Furniture & Interior</h2>
+      <a class="Address">🏢 Address: 2nd Floor, Plot 355, Block DHA, Mirpur 12,<br> Pallabi, Kalshi Road,
+        Dhaka-1216
+        📞 Contact: 01600-369220 / 01600-369222
+        💬 WhatsApp: 01600-369222
+      </a>
+    </header>
+
+
+
+    <section id="invoice">
+      <div class="top-row">
+        <div class="left">
+          <strong>Customer Details</strong><br><br>
+          <div class="detail-row">
+            <label>Name:</label>
+            <input type="text" class="customer-name">
+          </div>
+          <div class="detail-row">
+            <label>Address:</label>
+            <textarea class="customer-address"></textarea>
+          </div>
+          <div class="detail-row">
+            <label>Phone:</label>
+            <input type="tel" class="customer-phone" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" autocomplete="tel">
+          </div>
+        </div>
+        <div class="right">
+          <strong>Invoice Details</strong><br><br>
+          <div class="detail-row">
+            <label>Invoice  No :</label>
+            <input type="text" class="account-no">
+          </div>
+          <div class="detail-row">
+            <label>Issue Date :</label>
+            <input type="text" class="issue-date" placeholder="DD/MM/YYYY" inputmode="numeric">
+          </div>
+          <div class="detail-row">
+            <label>Due Date :</label>
+            <input type="text" class="due-date" placeholder="DD/MM/YYYY" inputmode="numeric">
+          </div>
+        </div>
+      </div>
+
+      <table id="itemsTable">
+        <thead>
+          <tr>
+            <th>Sl no</th>
+            <th>Products Name</th>
+            <th>Items Code</th>
+            <th>QTY</th>
+            <th>Unit Price</th>
+            <th>Total</th>
+
+
+          </tr>
+        </thead>
+        <tbody id="itemsBody">
+          <tr>
+            <td class="sl">1</td>
+
+            <!-- Product name (editable) -->
+            <td>
+              <input list="itemList" class="item-desc" placeholder="">
+              <datalist id="itemList">
+                <!-- Chairs -->
+                <option value="V Mesh Chair" data-code="LION-C01"></option>
+                <option value="Office Visitor Chair" data-code="LION-C02"></option>
+                <option value="Black Mesh Ergonomic" data-code="LION-C03"></option>
+                <option value="Ergonomic Mid-Back" data-code="LION-C04"></option>
+                <option value="Black Mesh & Fabric" data-code="LION-C05"></option>
+                <option value="Low-Back Mesh" data-code="LION-C06"></option>
+                <option value="Mesh w/ Headrest" data-code="LION-C07"></option>
+                <option value="Mesh Back + Fabric Seat" data-code="LION-C08"></option>
+                <option value="Swivel + Armrest" data-code="LION-C09"></option>
+                <option value="Rexine Adjustable Arms" data-code="LION-C10"></option>
+                <option value="Mesh + Headrest (Premium)" data-code="LION-C11"></option>
+                <option value="Manager Maxx-M-218" data-code="LION-C12"></option>
+                <option value="Black Mesh Headrest" data-code="LION-C13"></option>
+                <option value="Gaming Chair" data-code="LION-C14"></option>
+                <option value="Kidney Design Ergonomic" data-code="LION-C15"></option>
+                <option value="Black Faux Leather" data-code="LION-C16"></option>
+                <option value="Black & Brown Faux Leather" data-code="LION-C17"></option>
+                <option value="Beige Fabric Swivel" data-code="LION-C18"></option>
+                <option value="Eichholtz Nemo Chair" data-code="LION-C19"></option>
+                <option value="Boss Wooden Chair" data-code="LION-C20"></option>
+                <option value="High-Back Executive" data-code="LION-C21"></option>
+                <option value="Pink Tulip Chair" data-code="LION-C22"></option>
+                <option value="Plastic (Roko) Chair" data-code="LION-C23"></option>
+                <option value="Plastic Rattan Chair" data-code="LION-C24"></option>
+                <option value="Beech Wood Dining Chair" data-code="LION-C25"></option>
+                <option value="Fabric Accent Chair" data-code="LION-C26"></option>
+                <option value="Tool Chair" data-code="LION-C27"></option>
+                <option value="SS Pipe Visitor Chair" data-code="LION-C28"></option>
+                <option value="London Bar Stool" data-code="LION-C29"></option>
+                <option value="Metal Bar Stool" data-code="LION-C30"></option>
+                <option value="Swivel Bar Stool" data-code="LION-C31"></option>
+                <option value="Dark Grey Lounge Chair" data-code="LION-C32"></option>
+                <option value="Barrel Swivel Chair" data-code="LION-C33"></option>
+
+                <!-- Sofas -->
+                <option value="Single Seater Sofa" data-code="LION-S01"></option>
+                <option value="2-Seater Sofa" data-code="LION-S02"></option>
+
+                <!-- Tables / Desk -->
+                <option value="Conference Table" data-code="LION-T01"></option>
+                <option value="MD Table" data-code="LION-T02"></option>
+                <option value="Glass Top Office Desk" data-code="LION-T03"></option>
+                <option value="Workstation 8×4 ft" data-code="LION-T04"></option>
+                <option value="Reading Table Glass" data-code="LION-T05"></option>
+                <option value="Yellow Reading Table" data-code="LION-T06"></option>
+                <option value="Reading Table Black" data-code="LION-T07"></option>
+                <option value="Double Reading Table" data-code="LION-T08"></option>
+                <option value="Computer Table Drawer" data-code="LION-T09"></option>
+                <option value="Round Marble T Table" data-code="LION-T10"></option>
+                <option value="Round Melamine (Small)" data-code="LION-T11"></option>
+                <option value="Round Melamine (Big)" data-code="LION-T12"></option>
+                <option value="Round Board Table" data-code="LION-T13"></option>
+                <option value="Round Metal Leg Table" data-code="LION-T14"></option>
+                <option value="Round Glass Top" data-code="LION-T15"></option>
+                <option value="Veneti Table" data-code="LION-T16"></option>
+
+                <!-- Mirror -->
+                <option value="Gold Standing Mirror" data-code="LION-M01"></option>
+              </datalist>
+
+            </td>
+            <!-- ===== ITEM SEARCH POPUP ===== -->
+            <div id="itemPopup" class="popup hidden">
+              <div class="popup-box">
+                <input type="text" id="popupSearch" placeholder="Search item name or code...">
+
+                <ul id="popupList"></ul>
+              </div>
+            </div>
+
+
+            <!-- Item Code (editable) -->
+            <td>
+              <input list="codeList" class="item-code" placeholder="">
+              <datalist id="codeList">
+                <!-- Chairs -->
+                <option value="LION-C01" data-name="V Mesh Chair"></option>
+                <option value="LION-C02" data-name="Office Visitor Chair"></option>
+                <option value="LION-C03" data-name="Black Mesh Ergonomic"></option>
+                <option value="LION-C04" data-name="Ergonomic Mid-Back"></option>
+                <option value="LION-C05" data-name="Black Mesh & Fabric"></option>
+                <option value="LION-C06" data-name="Low-Back Mesh"></option>
+                <option value="LION-C07" data-name="Mesh w/ Headrest"></option>
+                <option value="LION-C08" data-name="Mesh Back + Fabric Seat"></option>
+                <option value="LION-C09" data-name="Swivel + Armrest"></option>
+                <option value="LION-C10" data-name="Rexine Adjustable Arms"></option>
+                <option value="LION-C11" data-name="Mesh + Headrest (Premium)"></option>
+                <option value="LION-C12" data-name="Manager Maxx-M-218"></option>
+                <option value="LION-C13" data-name="Black Mesh Headrest"></option>
+                <option value="LION-C14" data-name="Gaming Chair"></option>
+                <option value="LION-C15" data-name="Kidney Design Ergonomic"></option>
+                <option value="LION-C16" data-name="Black Faux Leather"></option>
+                <option value="LION-C17" data-name="Black & Brown Faux Leather"></option>
+                <option value="LION-C18" data-name="Beige Fabric Swivel"></option>
+                <option value="LION-C19" data-name="Eichholtz Nemo Chair"></option>
+                <option value="LION-C20" data-name="Boss Wooden Chair"></option>
+                <option value="LION-C21" data-name="High-Back Executive"></option>
+                <option value="LION-C22" data-name="Pink Tulip Chair"></option>
+                <option value="LION-C23" data-name="Plastic (Roko) Chair"></option>
+                <option value="LION-C24" data-name="Plastic Rattan Chair"></option>
+                <option value="LION-C25" data-name="Beech Wood Dining Chair"></option>
+                <option value="LION-C26" data-name="Fabric Accent Chair"></option>
+                <option value="LION-C27" data-name="Tool Chair"></option>
+                <option value="LION-C28" data-name="SS Pipe Visitor Chair"></option>
+                <option value="LION-C29" data-name="London Bar Stool"></option>
+                <option value="LION-C30" data-name="Metal Bar Stool"></option>
+                <option value="LION-C31" data-name="Swivel Bar Stool"></option>
+                <option value="LION-C32" data-name="Dark Grey Lounge Chair"></option>
+                <option value="LION-C33" data-name="Barrel Swivel Chair"></option>
+
+                <!-- Sofas -->
+                <option value="LION-S01" data-name="Single Seater Sofa"></option>
+                <option value="LION-S02" data-name="2-Seater Sofa"></option>
+
+                <!-- Tables / Desk -->
+                <option value="LION-T01" data-name="Conference Table"></option>
+                <option value="LION-T02" data-name="MD Table"></option>
+                <option value="LION-T03" data-name="Glass Top Office Desk"></option>
+                <option value="LION-T04" data-name="Workstation 8×4 ft"></option>
+                <option value="LION-T05" data-name="Reading Table Glass"></option>
+                <option value="LION-T06" data-name="Yellow Reading Table"></option>
+                <option value="LION-T07" data-name="Reading Table Black"></option>
+                <option value="LION-T08" data-name="Double Reading Table"></option>
+                <option value="LION-T09" data-name="Computer Table Drawer"></option>
+                <option value="LION-T10" data-name="Round Marble T Table"></option>
+                <option value="LION-T11" data-name="Round Melamine (Small)"></option>
+                <option value="LION-T12" data-name="Round Melamine (Big)"></option>
+                <option value="LION-T13" data-name="Round Board Table"></option>
+                <option value="LION-T14" data-name="Round Metal Leg Table"></option>
+                <option value="LION-T15" data-name="Round Glass Top"></option>
+                <option value="LION-T16" data-name="Veneti Table"></option>
+
+                <!-- Mirror -->
+                <option value="LION-M01" data-name="Gold Standing Mirror"></option>
+              </datalist>
+            </td>
+
+            <td><input class="item-qty" type="number"></td>
+            <td><input class="item-price" type="number"></td>
+            <td class="item-total">0.00</td>
+          </tr>
+
+        </tbody>
+
+
+      </table>
+
+
+      <div class="summary">
+        <div class="summary-table">
+          <div class="summary-row total-row">
+            <div class="summary-label">Total:</div>
+            <div class="summary-value"><span id="total">0.00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="advance-section">
+        <div class="advance-row">
+          <label>Advance:</label>
+          <select class="payment-method" aria-label="Payment method">
+            <option value="Cash">Cash</option>
+            <option value="Bank">Bank</option>
+            <option value="bKash">bKash</option>
+            <option value="Nagad">Nagad</option>
+          </select>
+          <input type="number" min="0" class="advance" placeholder="0.00">
+        </div>
+        <div class="advance-row">
+          <label>Due:</label>
+          <span id="due">0.00</span>
+        </div>
+      </div>
+
+      <p class="note">Note: <textarea class="noteArea"></textarea></p>
+
+      <div class="signs">
+        <div class="sign-line">Customer Signature</div>
+        <div class="sign-line">Authorized Signature</div>
+      </div>
+
+      <footer>Thank you for choosing Lion Furniture
+      </footer>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="addRow">Add Row</button>
+      <button type="button" id="removeRow">Remove Row</button>
+
+      <button type="button" id="printBtn">Print</button>
+      <button type="button" id="previewPrintBtn">Print Preview</button>
+      <button type="button" id="savePdfBtn">Save PDF</button>
+
+    </div>
+    <div id="previewActions" class="preview-actions" hidden>
+      <button type="button" id="printFromPreviewBtn">Print</button>
+      <button type="button" id="closePreviewBtn">Back to POS</button>
+    </div>
+      </div>
+
+      <section id="savedInvoices" class="saved-invoices">
+        <div class="sales-page-heading">
+          <div>
+            <h2>Sales Invoices</h2>
+            <p>Find, review, edit and export saved invoices.</p>
+          </div>
+          <span id="invoiceCount" class="invoice-count"></span>
+        </div>
+        <input type="search" id="savedSearch" placeholder="Search invoice or customer...">
+        <div id="savedList" class="saved-list"></div>
+      </section>
+
+      <dialog id="invoiceDetailsDialog" class="invoice-details-dialog">
+        <div class="invoice-details-header">
+          <div class="invoice-details-title">
+            <span>SALES INVOICE</span>
+            <h2 id="invoiceDetailsHeading">Invoice Details</h2>
+          </div>
+          <div class="invoice-details-heading-actions">
+            <strong id="invoiceDetailsInvoiceNo"></strong>
+            <button type="button" id="closeInvoiceDetails">Close</button>
+          </div>
+        </div>
+        <div id="invoiceDetailsContent"></div>
+        <form id="addPaymentForm" class="add-payment-form" hidden>
+          <h3>Add Payment</h3>
+          <div class="add-payment-fields">
+            <label>
+              Amount
+              <input id="newPaymentAmount" type="number" min="0.01" step="0.01" required>
+            </label>
+            <label>
+              Payment Method
+              <select id="newPaymentMethod">
+                <option value="Cash">Cash</option>
+                <option value="Bank">Bank</option>
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+              </select>
+            </label>
+          </div>
+          <p id="addPaymentError" class="add-payment-error" role="alert"></p>
+          <div class="add-payment-actions">
+            <button type="button" id="cancelAddPayment">Cancel</button>
+            <button type="submit" id="saveAddedPayment">Save Payment</button>
+          </div>
+        </form>
+        <div class="invoice-details-actions">
+          <button type="button" id="addPaymentBtn">Add Payment</button>
+          <button type="button" id="editViewedInvoice">Edit</button>
+          <button type="button" id="printViewedInvoice">Print</button>
+          <button type="button" id="downloadViewedInvoice">Save / Download</button>
+          <button type="button" id="cancelInvoiceEdit" hidden>Cancel</button>
+          <button type="button" id="saveInvoiceEdit" hidden>Save Changes</button>
+        </div>
+      </dialog>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>
